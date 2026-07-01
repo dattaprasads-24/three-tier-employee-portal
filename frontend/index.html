@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management Portal</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); max-width: 500px; margin: auto; }
+        input, button { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; box-sizing: border-box; }
+        button { background-color: #28a745; color: white; border: none; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #218838; }
+        ul { list-style-type: none; padding: 0; }
+        li { background: #eee; margin: 5px 0; padding: 10px; border-radius: 3px; display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Employee Management Portal</h2>
+        <input type="text" id="name" placeholder="Employee Name">
+        <input type="text" id="role" placeholder="Role">
+        <button onclick="addEmployee()">Add Employee</button>
+        
+        <h3>Employee List</h3>
+        <ul id="employeeList"></ul>
+    </div>
+
+    <script>
+        const API_URL = 'http://43.205.130.48/api/employees';
+
+        async function fetchEmployees() {
+            try {
+                const res = await fetch(API_URL);
+                const data = await res.json();
+                const list = document.getElementById('employeeList');
+                list.innerHTML = '';
+                data.forEach(emp => {
+                    list.innerHTML += `<li><span>${emp.name} - <strong>${emp.role}</strong></span> <span>(ID: ${emp.id})</span></li>`;
+                });
+            } catch (err) {
+                console.error("Error fetching data:", err);
+            }
+        }
+
+        async function addEmployee() {
+            const name = document.getElementById('name').value;
+            const role = document.getElementById('role').value;
+            if(!name || !role) return alert('Please enter name and role');
+
+            try {
+                await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, role })
+                });
+                document.getElementById('name').value = '';
+                document.getElementById('role').value = '';
+                fetchEmployees();
+            } catch (err) {
+                console.error("Error adding employee:", err);
+            }
+        }
+
+        fetchEmployees();
+    </script>
+</body>
+</html>
