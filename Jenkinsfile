@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        REGISTRY = "dattaprasads-24" // Your Docker Hub username
+        REGISTRY = "dattaprasads01" // Your Docker Hub username
         BACKEND_IMAGE = "employee-backend"
         FRONTEND_IMAGE = "employee-frontend"
         
